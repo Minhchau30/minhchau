@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZhWiki — Kho Tri Thức Tiếng Trung HSK 1–6</title>
+<meta name="description" content="Kho tri thức tiếng Trung toàn diện: từ vựng HSK 1–6, ngữ pháp, mẫu câu, thành ngữ và tiếng Trung thực tế.">
+<meta property="og:title" content="ZhWiki — Kho Tri Thức Tiếng Trung HSK 1–6">
+<meta property="og:description" content="Kho tri thức tiếng Trung toàn diện: từ vựng HSK 1–6, ngữ pháp, mẫu câu, thành ngữ và tiếng Trung thực tế.">
+<meta name="theme-color" content="#0EA5E9">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head><body>
+<header class="site-header">
+<div class="hdr">
+  <a href="/" class="logo">
+    <div class="logo-icon">中</div>
+    <div class="logo-text"><strong>ZhWiki</strong><span>Kho tri thức tiếng Trung</span></div>
+  </a>
+  <div class="hdr-search">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="hdr-search" placeholder="Tìm từ vựng, ngữ pháp… (⌘K)" autocomplete="off">
+  </div>
+  <div class="hdr-actions">
+    <button class="btn-icon" id="theme-toggle">🌙</button>
+  </div>
+</div>
+</header>
+<nav class="cat-nav">
+<div class="cat-nav-inner">
+    <a href="/" class="nav-link active"><span class="ne">🏠</span>Trang chủ</a>
+    <a href="/vocabulary/" class="nav-link"><span class="ne">📚</span>Từ vựng</a>
+    <a href="/phrases/" class="nav-link"><span class="ne">💬</span>Khẩu ngữ</a>
+    <a href="/grammar/" class="nav-link"><span class="ne">📐</span>Ngữ pháp</a>
+    <a href="/comparison/" class="nav-link"><span class="ne">⚖️</span>So sánh</a>
+    <a href="/topics/" class="nav-link"><span class="ne">🗂️</span>Chủ đề</a>
+    <a href="/patterns/" class="nav-link"><span class="ne">🔗</span>Mẫu câu</a>
+    <a href="/gems/" class="nav-link"><span class="ne">💎</span>Tinh hoa</a>
+    <a href="/search.html" class="nav-link"><span class="ne">🔍</span>Tìm kiếm</a>
+</div>
+</nav>
+<div class="wrap">
+<aside class="sidebar">
+  <div class="sb-block">
+    <div class="sb-label">Cấp độ HSK</div>
+    <div class="hsk-grid">
+      <a href="/vocabulary/?hsk=1" class="hsk-btn h1">HSK 1</a>
+      <a href="/vocabulary/?hsk=2" class="hsk-btn h2">HSK 2</a>
+      <a href="/vocabulary/?hsk=3" class="hsk-btn h3">HSK 3</a>
+      <a href="/vocabulary/?hsk=4" class="hsk-btn h4">HSK 4</a>
+      <a href="/vocabulary/?hsk=5" class="hsk-btn h5">HSK 5</a>
+      <a href="/vocabulary/?hsk=6" class="hsk-btn h6">HSK 6</a>
+    </div>
+  </div>
+  <div class="sb-block">
+    <div class="sb-label">Chuyên mục</div>
+    <nav class="sb-links"><a href="/vocabulary/" class="sb-link">📚 Từ vựng</a><a href="/phrases/" class="sb-link">💬 Câu khẩu ngữ</a><a href="/grammar/" class="sb-link">📐 Ngữ pháp</a><a href="/comparison/" class="sb-link">⚖️ So sánh từ</a><a href="/topics/" class="sb-link">🗂️ Chủ đề</a><a href="/patterns/" class="sb-link">🔗 Mẫu câu</a><a href="/gems/" class="sb-link">💎 Tinh hoa ngôn ngữ</a></nav>
+  </div>
+  <div class="sb-block">
+    <div class="sb-label">Thống kê</div>
+    <div class="sb-stats">
+      <div class="sb-stat"><span>Từ vựng</span><strong id="sb-v">–</strong></div>
+      <div class="sb-stat"><span>Ngữ pháp</span><strong id="sb-g">–</strong></div>
+      <div class="sb-stat"><span>Mẫu câu</span><strong id="sb-p">–</strong></div>
+      <div class="sb-stat"><span>Tinh hoa</span><strong id="sb-gem">–</strong></div>
+      <div class="sb-stat"><span>Khẩu ngữ</span><strong id="sb-ph">–</strong></div>
+      <div class="sb-stat"><span>Chủ đề</span><strong id="sb-top">–</strong></div>
+      <div class="sb-stat"><span>So sánh</span><strong id="sb-cmp">–</strong></div>
+    </div>
+  </div>
+</aside>
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero anim">
+    <div class="hero-badge">✦ Kho tri thức · 中文知识库</div>
+    <h1>Học tiếng Trung <span style="color:var(--primary)">hệ thống rõ ràng</span></h1>
+    <p>Từ HSK 1 đến HSK 6 — từ vựng, ngữ pháp, mẫu câu, thành ngữ và tiếng Trung thực tế. Tất cả trong một nơi, dễ tìm, dễ đọc, dễ mở rộng.</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n" id="cnt-v">21+</div><div class="hstat-l">Từ vựng</div></div>
+      <div class="hstat"><div class="hstat-n" id="cnt-g">6+</div><div class="hstat-l">Điểm ngữ pháp</div></div>
+      <div class="hstat"><div class="hstat-n">7</div><div class="hstat-l">Chuyên mục</div></div>
+      <div class="hstat"><div class="hstat-n">HSK 1–6</div><div class="hstat-l">Cấp độ</div></div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="sec-hdr anim d1"><h2 class="sec-title"><span class="ei">🗂️</span>Khám phá chuyên mục</h2></div>
+  <div class="grid grid-3 anim d1">
+    <a href="/vocabulary/" class="cat-card"><div class="ce">📚</div><div class="cn">Từ vựng</div><div class="cc">HSK 1–6 · Pinyin · Ví dụ</div></a>
+    <a href="/phrases/" class="cat-card"><div class="ce">💬</div><div class="cn">Câu khẩu ngữ</div><div class="cc">Giao tiếp thực tế · Tình huống</div></a>
+    <a href="/grammar/" class="cat-card"><div class="ce">📐</div><div class="cn">Ngữ pháp</div><div class="cc">Công thức · Giải thích · Lỗi sai</div></a>
+    <a href="/comparison/" class="cat-card"><div class="ce">⚖️</div><div class="cn">So sánh từ</div><div class="cc">才 vs 就 · 还是 vs 或者</div></a>
+    <a href="/topics/" class="cat-card"><div class="ce">🗂️</div><div class="cn">Chủ đề</div><div class="cc">Du lịch · Ẩm thực · Công nghệ</div></a>
+    <a href="/patterns/" class="cat-card"><div class="ce">🔗</div><div class="cn">Mẫu câu</div><div class="cc">越来越 · 不但而且 · 无论</div></a>
+    <a href="/gems/" class="cat-card"><div class="ce">💎</div><div class="cn">Tinh hoa</div><div class="cc">Thành ngữ · Tục ngữ · Danh ngôn</div></a>
+  </div>
+
+  <!-- VOCAB -->
+  <div class="sec-hdr anim d2">
+    <h2 class="sec-title"><span class="ei">📚</span>Từ vựng nổi bật</h2>
+    <a href="/vocabulary/" class="see-all">Xem tất cả →</a>
+  </div>
+  <div class="grid anim d2" id="home-vocab"></div>
+
+  <!-- PATTERNS -->
+  <div class="sec-hdr anim d3">
+    <h2 class="sec-title"><span class="ei">🔗</span>Mẫu câu quan trọng</h2>
+    <a href="/patterns/" class="see-all">Xem tất cả →</a>
+  </div>
+  <div id="home-patterns" class="anim d3"></div>
+
+  <!-- GEMS -->
+  <div class="sec-hdr anim d4">
+    <h2 class="sec-title"><span class="ei">💎</span>Tinh hoa ngôn ngữ</h2>
+    <a href="/gems/" class="see-all">Xem tất cả →</a>
+  </div>
+  <div id="home-gems" class="anim d4"></div>
+
+</main>
+</div>
+
+<!-- VOCAB MODAL -->
+<div class="modal-ov" id="vmodal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div>
+        <div class="det-hanzi" id="m-hanzi"></div>
+        <div class="det-pinyin" id="m-pinyin"></div>
+      </div>
+      <button class="modal-close">✕</button>
+    </div>
+    <div class="det-meaning" id="m-meaning"></div>
+    <div class="fc gap2 mb4" id="m-tags"></div>
+    <div class="sub-label">Ví dụ</div>
+    <div id="m-examples"></div>
+    <div class="sub-label mt4">Từ liên quan</div>
+    <div id="m-related" class="fc gap2" style="flex-wrap:wrap;margin-top:8px"></div>
+    <div id="m-note" class="note mt4" style="display:none"></div>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-in">
+    <p>© 2026 ZhWiki · Kho tri thức tiếng Trung · 中文知识库</p>
+    <span class="footer-zh">Dễ học · Dễ tìm · Dễ mở rộng</span>
+  </div>
+</footer>
+<script src="/assets/data/content.js"></script>
+<script src="/assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  if(typeof ZH_DATA==='undefined') return;
+  const setEl=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+  setEl('cnt-v', ZH_DATA.vocabulary.length+'+');
+  setEl('cnt-g', ZH_DATA.grammar.length+'+');
+
+  // vocab grid
+  const vg=document.getElementById('home-vocab');
+  ZH_DATA.vocabulary.slice(0,6).forEach(v=>{
+    vg.innerHTML+=`<div class="card" onclick="openVM('${v.id}')">
+      <div class="vc-hanzi">${v.hanzi}</div>
+      <div class="vc-pinyin">${v.pinyin}</div>
+      <div class="vc-meaning">${v.meaning}</div>
+      <div class="card-foot">
+        <span class="tag t-h${v.hsk}">HSK ${v.hsk}</span>
+        <span class="tag t-type">${v.type}</span>
+      </div>
+    </div>`;
+  });
+
+  // patterns
+  const pg=document.getElementById('home-patterns');
+  ZH_DATA.patterns.slice(0,2).forEach(p=>{
+    pg.innerHTML+=`<div class="pt-card mb4">
+      <div class="fc gap2 mb4"><span class="tag t-h${p.hsk}">HSK ${p.hsk}</span></div>
+      <div class="pt-main">${p.pattern}</div>
+      <div class="pt-py">${p.pinyin}</div>
+      <div class="pt-meaning">${p.meaning}</div>
+      <div class="formula">🔗 ${p.structure}</div>
+      ${p.examples.slice(0,2).map(e=>`<div class="ex-block"><div class="ex-zh">${e.zh}</div><div class="ex-py">${e.py}</div><div class="ex-vi">${e.vi}</div></div>`).join('')}
+    </div>`;
+  });
+
+  // gems
+  const gg=document.getElementById('home-gems');
+  ZH_DATA.gems.slice(0,2).forEach(g=>{
+    const tc=g.type==='成语'?'t-chengyu':g.type==='谚语'?'t-yanyu':'t-mingyan';
+    gg.innerHTML+=`<div class="gem-card mb4">
+      <div class="fc gap2 mb4"><span class="tag ${tc}">${g.type}</span></div>
+      <div class="gem-hanzi">${g.hanzi}</div>
+      <div class="gem-pinyin">${g.pinyin}</div>
+      <div class="gem-meaning">${g.meaning}</div>
+      <div class="sub-label">Nguồn gốc</div>
+      <p class="text-m text-sm" style="margin-bottom:16px;line-height:1.7">${g.origin}</p>
+      ${g.examples.map(e=>`<div class="ex-block"><div class="ex-zh">${e.zh}</div><div class="ex-vi">${e.vi}</div></div>`).join('')}
+    </div>`;
+  });
+});
+
+function openVM(id){
+  const v=ZH_DATA.vocabulary.find(x=>x.id===id); if(!v) return;
+  document.getElementById('m-hanzi').textContent=v.hanzi;
+  document.getElementById('m-pinyin').textContent=v.pinyin;
+  document.getElementById('m-meaning').textContent=v.meaning;
+  document.getElementById('m-tags').innerHTML=`<span class="tag t-h${v.hsk}">HSK ${v.hsk}</span><span class="tag t-type">${v.type}</span>`;
+  document.getElementById('m-examples').innerHTML=v.examples.map(e=>`<div class="ex-block"><div class="ex-zh">${e.zh}</div><div class="ex-py">${e.py}</div><div class="ex-vi">${e.vi}</div></div>`).join('');
+  document.getElementById('m-related').innerHTML=v.related.map(r=>`<span class="tag t-cat" style="font-family:var(--fChinese);font-size:14px;padding:4px 12px">${r}</span>`).join('');
+  const n=document.getElementById('m-note');
+  if(v.note){n.innerHTML=`<span class="note-i">💡</span>${v.note}`;n.style.display='flex';}else n.style.display='none';
+  document.getElementById('vmodal').classList.add('open');
+}
+</script>
+</body></html>

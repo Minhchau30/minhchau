@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tìm kiếm — ZhWiki</title>
+<meta name="description" content="Tìm kiếm toàn bộ kho tri thức ZhWiki: từ vựng, ngữ pháp, mẫu câu, thành ngữ tiếng Trung.">
+<meta property="og:title" content="Tìm kiếm — ZhWiki">
+<meta property="og:description" content="Tìm kiếm toàn bộ kho tri thức ZhWiki: từ vựng, ngữ pháp, mẫu câu, thành ngữ tiếng Trung.">
+<meta name="theme-color" content="#0EA5E9">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head><body>
+<header class="site-header">
+<div class="hdr">
+  <a href="/" class="logo">
+    <div class="logo-icon">中</div>
+    <div class="logo-text"><strong>ZhWiki</strong><span>Kho tri thức tiếng Trung</span></div>
+  </a>
+  <div class="hdr-search">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="hdr-search" placeholder="Tìm từ vựng, ngữ pháp… (⌘K)" autocomplete="off">
+  </div>
+  <div class="hdr-actions">
+    <button class="btn-icon" id="theme-toggle">🌙</button>
+  </div>
+</div>
+</header>
+<nav class="cat-nav">
+<div class="cat-nav-inner">
+    <a href="/" class="nav-link"><span class="ne">🏠</span>Trang chủ</a>
+    <a href="/vocabulary/" class="nav-link"><span class="ne">📚</span>Từ vựng</a>
+    <a href="/phrases/" class="nav-link"><span class="ne">💬</span>Khẩu ngữ</a>
+    <a href="/grammar/" class="nav-link"><span class="ne">📐</span>Ngữ pháp</a>
+    <a href="/comparison/" class="nav-link"><span class="ne">⚖️</span>So sánh</a>
+    <a href="/topics/" class="nav-link"><span class="ne">🗂️</span>Chủ đề</a>
+    <a href="/patterns/" class="nav-link"><span class="ne">🔗</span>Mẫu câu</a>
+    <a href="/gems/" class="nav-link"><span class="ne">💎</span>Tinh hoa</a>
+    <a href="/search.html" class="nav-link active"><span class="ne">🔍</span>Tìm kiếm</a>
+</div>
+</nav>
+<div style="max-width:900px;margin:0 auto;padding:32px 24px 80px">
+  <div class="search-hero anim">
+    <div class="hero-badge">🔍 Tìm kiếm toàn bộ kho tri thức</div>
+    <h1 style="font-family:var(--fDisplay);font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-.01em;color:var(--text);margin-bottom:20px;line-height:1.2">Tìm gì trong <span style="color:var(--primary)">ZhWiki</span></h1>
+    <input type="text" id="search-main" class="search-big" placeholder="Nhập từ Hán, pinyin, nghĩa tiếng Việt…" autocomplete="off" autofocus>
+    <p style="font-size:13px;color:var(--text3);margin-top:12px">Tìm trong: Từ vựng · Khẩu ngữ · Chủ đề · Ngữ pháp · Mẫu câu · Tinh hoa · So sánh từ</p>
+  </div>
+  <div id="quick" class="anim d1">
+    <div style="font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);margin-bottom:10px">Gợi ý tìm kiếm</div>
+    <div class="filter-bar">
+      <button class="fbtn" onclick="qs('学习')">学习</button>
+      <button class="fbtn" onclick="qs('努力')">努力</button>
+      <button class="fbtn" onclick="qs('mua sắm')">mua sắm</button>
+      <button class="fbtn" onclick="qs('nhà hàng')">nhà hàng</button>
+      <button class="fbtn" onclick="qs('越来越')">越来越</button>
+      <button class="fbtn" onclick="qs('才')">才 vs 就</button>
+      <button class="fbtn" onclick="qs('火锅')">火锅</button>
+      <button class="fbtn" onclick="qs('tiện lợi')">tiện lợi</button>
+      <button class="fbtn" onclick="qs('画蛇')">画蛇添足</button>
+      <button class="fbtn" onclick="qs('cố gắng')">cố gắng</button>
+      <button class="fbtn" onclick="qs('hợp tác')">hợp tác</button>
+      <button class="fbtn" onclick="qs('tính tiền')">tính tiền</button>
+    </div>
+  </div>
+  <div id="search-results" style="margin-top:32px"></div>
+</div>
+<footer class="footer">
+  <div class="footer-in">
+    <p>© 2026 ZhWiki · Kho tri thức tiếng Trung · 中文知识库</p>
+    <span class="footer-zh">Dễ học · Dễ tìm · Dễ mở rộng</span>
+  </div>
+</footer>
+<script src="/assets/data/content.js"></script>
+<script src="/assets/js/main.js"></script>
+<script>
+function qs(t){document.getElementById('search-main').value=t;doSearch(t);}
+function doSearch(q){
+  const res=document.getElementById('search-results');
+  const quick=document.getElementById('quick');
+  if(!q){res.innerHTML='';quick.style.display='block';return;}
+  quick.style.display='none';
+  const results=ZH_UTILS.search(q);
+
+  const labels={
+    vocabulary:'📚 Từ vựng',
+    phrases:'💬 Khẩu ngữ',
+    topics:'🗂️ Chủ đề',
+    grammar:'📐 Ngữ pháp',
+    patterns:'🔗 Mẫu câu',
+    gems:'💎 Tinh hoa',
+    comparison:'⚖️ So sánh'
+  };
+
+  if(!results.length){
+    res.innerHTML=`<div style="text-align:center;padding:60px 20px;color:var(--text3)">
+      <div style="font-size:48px;margin-bottom:16px">🔍</div>
+      <h3 style="color:var(--text2);margin-bottom:8px">Không tìm thấy kết quả</h3>
+      <p>Thử tìm bằng chữ Hán, pinyin hoặc tiếng Việt</p>
+    </div>`;
+    return;
+  }
+
+  res.innerHTML=`<p style="font-size:13px;color:var(--text3);margin-bottom:20px">
+    Tìm thấy <strong style="color:var(--text)">${results.length}</strong> kết quả cho
+    "<strong style="color:var(--primary)">${q}</strong>"
+  </p>`+
+  results.map(r=>{
+    const display = r._display || r.hanzi || r.pattern || r.title || '';
+    const desc = (r._desc || r.meaning || r.explanation || r.summary || '').slice(0,140);
+    const py = r.pinyin||'';
+    const hsk = r.hsk ? `<span class="tag t-h${r.hsk}">HSK ${r.hsk}</span>` : '';
+    const catBadge = (r._cat||r._title) ? `<span class="tag t-type" style="font-size:11px">${r._emoji||''} ${r._cat||r._title}</span>` : '';
+
+    // Map section → URL đích
+    const urlMap = {
+      vocabulary:  `/vocabulary/`,
+      phrases:     `/phrases/`,
+      topics:      `/topics/`,
+      grammar:     `/grammar/`,
+      patterns:    `/patterns/`,
+      gems:        `/gems/`,
+      comparison:  `/comparison/`,
+    };
+    // Fix 3: dùng _anchor để scroll đúng chỗ kể cả phrases/topics
+    const anchor = r._anchor ? '#'+r._anchor : '';
+    const url = (urlMap[r.section]||'/') + anchor;
+
+    return `<a href="${url}" class="card mb4" style="display:block;text-decoration:none;color:inherit;cursor:pointer">
+      <div class="fc gap2 mb4">
+        <span class="tag t-cat">${labels[r.section]||r.section}</span>
+        ${hsk}${catBadge}
+        <span style="margin-left:auto;font-size:12px;color:var(--text3)">Xem chi tiết →</span>
+      </div>
+      <div style="font-family:var(--fChinese);font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.3">${display}</div>
+      ${py?`<div style="font-size:13px;color:var(--primary);margin-bottom:6px">${py}</div>`:''}
+      <div style="font-size:14px;color:var(--text2);line-height:1.6">${desc}${desc.length>=140?'…':''}</div>
+    </a>`;
+  }).join('');
+}
+document.getElementById('search-main').addEventListener('input',e=>doSearch(e.target.value.trim()));
+document.addEventListener('DOMContentLoaded',()=>{
+  const q=new URLSearchParams(window.location.search).get('q')||'';
+  if(q){document.getElementById('search-main').value=q;doSearch(q);}
+});
+</script>
+</body></html>
